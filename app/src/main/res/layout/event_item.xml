@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="8dp"
+    android:layout_marginTop="6dp"
+    android:layout_marginEnd="8dp"
+    android:layout_marginBottom="6dp"
+    app:cardElevation="2dp"
+    app:cardCornerRadius="8dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/imageViewEventItemBanner"
+            android:layout_width="0dp"
+            android:layout_height="150dp"
+            android:scaleType="centerCrop"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:srcCompat="@tools:sample/backgrounds/scenic"
+            android:contentDescription="Event Banner" />
+
+        <ImageView
+            android:id="@+id/imageViewEventOptions"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_more_vert_24"
+            app:tint="?attr/colorOnSurface"
+            android:padding="12dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:visibility="gone"
+            tools:visibility="visible"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/imageViewEventItemBanner"
+            android:contentDescription="Event Options"/>
+
+        <TextView
+            android:id="@+id/textViewEventItemTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="8dp"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/imageViewEventItemBanner"
+            app:layout_constraintEnd_toStartOf="@id/imageViewEventOptions"
+            tools:text="Community Cleanup Drive" />
+
+        <TextView
+            android:id="@+id/textViewEventItemDateTime"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:drawableStart="@drawable/ic_time_24"
+            android:drawablePadding="8dp"
+            app:layout_constraintStart_toStartOf="@id/textViewEventItemTitle"
+            app:layout_constraintTop_toBottomOf="@id/textViewEventItemTitle"
+            app:layout_constraintEnd_toEndOf="@id/textViewEventItemTitle"
+            tools:text="Oct 28, 2023 - 09:00 AM" />
+
+        <TextView
+            android:id="@+id/textViewEventItemAddress"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:drawableStart="@drawable/ic_location_city_24"
+            android:drawablePadding="8dp"
+            app:layout_constraintStart_toStartOf="@id/textViewEventItemTitle"
+            app:layout_constraintTop_toBottomOf="@id/textViewEventItemDateTime"
+            app:layout_constraintEnd_toEndOf="@id/textViewEventItemTitle"
+            tools:text="123 Main Street, Community Park" />
+
+        <TextView
+            android:id="@+id/textViewEventItemDescription"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="12dp"
+            android:maxLines="3"
+            android:ellipsize="end"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            app:layout_constraintTop_toBottomOf="@id/textViewEventItemAddress"
+            app:layout_constraintStart_toStartOf="@id/textViewEventItemTitle"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginEnd="16dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            tools:text="Join us to help clean up our local park and make our community beautiful! Snacks and drinks will be provided." />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>
+

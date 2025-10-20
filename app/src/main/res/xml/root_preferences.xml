@@ -1,0 +1,45 @@
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <PreferenceCategory android:title="General">
+
+        <SwitchPreferenceCompat
+            android:key="notifications_new_post"
+            android:title="New Post Notifications"
+            android:summary="Receive notifications for new posts in your area"
+            android:defaultValue="true" />
+
+        <ListPreference
+            android:key="map_default_zoom"
+            android:title="Default Map Zoom Level"
+            android:summary="Set the initial zoom level for maps"
+            android:entries="@array/map_zoom_levels_entries"
+            android:entryValues="@array/map_zoom_levels_values"
+            android:defaultValue="13" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Account">
+
+        <Preference
+            android:key="edit_profile"
+            android:title="Edit Profile"
+            android:summary="Update your name and profile picture">
+            <!-- Intent to launch EditProfileActivity can be handled in code -->
+        </Preference>
+
+        <Preference
+            android:key="logout"
+            android:title="Logout"
+            android:summary="Sign out of your account"/>
+
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="About">
+        <Preference
+            android:key="app_version"
+            android:title="App Version"
+            android:summary="1.0.0"/> <!-- You can set this dynamically -->
+    </PreferenceCategory>
+
+</PreferenceScreen>

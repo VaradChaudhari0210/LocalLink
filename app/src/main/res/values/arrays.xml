@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="map_zoom_levels_entries">
+        <item>Far (City Level)</item>
+        <item>Medium (Neighborhood Level)</item>
+        <item>Close (Street Level)</item>
+    </string-array>
+    <string-array name="map_zoom_levels_values">
+        <item>10</item>
+        <item>13</item>
+        <item>16</item>
+    </string-array>
+</resources>
+

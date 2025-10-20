@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.example.locallink">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- For Android 12 (API 31) and below -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <!-- For Android 13 (API 33) and above -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <!-- Internet permission if you load images from URLs -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_heart_outlined"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_heart_outlined_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.LocalLink"
+        tools:targetApi="31">
+        <activity
+            android:exported="true"
+            android:name=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:exported="false"
+            android:name=".LoginActivity" />
+        <activity
+            android:exported="false"
+            android:name=".RegisterActivity" />
+
+        <activity android:name=".ReportIssueActivity" />
+        <activity android:name=".EditPostActivity" />
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyBtmky6BmSz2ZkK8dUlk8cofN3Y1_AYfq0" />
+
+        <activity
+            android:name=".CreateEventActivity"
+            android:label="Create Event"
+            android:parentActivityName=".MainActivity">
+            <!-- Optional: For Up navigation if MainActivity is the logical parent -->
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".MainActivity" />
+        </activity>
+
+        <activity android:name=".IssueDetailActivity"
+            android:label="Issue Details"
+            android:parentActivityName=".MainActivity"/> <!-- Or your appropriate parent -->
+        <activity android:name=".EventDetailActivity"
+            android:label="Event Details"
+            android:parentActivityName=".MainActivity"/> <!-- Or your appropriate parent -->
+
+        <activity
+            android:name=".EditProfileActivity"
+            android:label="Edit Profile"
+            android:parentActivityName=".MainActivity" />
+        <!-- Or the activity from which it's typically launched, like ProfileFragment's host -->
+
+        <activity
+            android:name=".SettingsActivity"
+            android:label="Settings"
+            android:parentActivityName=".MainActivity" />
+        <!-- Or the activity from which it's typically launched -->
+
+        <activity
+            android:name=".CreatePostActivity"
+            android:label="Create Post"
+            android:parentActivityName=".MainActivity" />
+        <!-- Adjust parentActivityName if it's launched from elsewhere -->
+
+        <activity
+            android:name=".EditEventActivity"
+            android:label="Edit Event"
+            android:parentActivityName=".MainActivity" /> <!-- Or EventsFragment's host -->
+        <activity
+            android:name=".PostDetailActivity"
+            android:label="Post Details"
+            android:parentActivityName=".MainActivity" /> <!-- Or EventsFragment's host -->
+
+    </application>
+
+</manifest>

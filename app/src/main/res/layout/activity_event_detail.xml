@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_event_detail"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".EventDetailActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayoutEventDetail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+
+        <com.google.android.material.appbar.CollapsingToolbarLayout
+            android:id="@+id/collapsingToolbarEventDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:contentScrim="?attr/colorPrimary"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed|snap"
+            app:title="Event Details">
+
+            <!-- Optional: ImageView for Event Banner/Image -->
+            <!-- <ImageView
+                android:id="@+id/imageViewEventDetailHeader"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:scaleType="centerCrop"
+                app:layout_collapseMode="parallax"
+                tools:srcCompat="@tools:sample/backgrounds/scenic" /> -->
+
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/toolbarEventDetail"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                app:layout_collapseMode="pin"
+                app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />
+
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/textViewEventDetailTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"
+                tools:text="Grand Community Fair"/>
+
+            <TextView
+                android:id="@+id/textViewEventDetailDateTimeLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Date &amp; Time:"
+                android:textStyle="bold"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
+                android:layout_marginTop="12dp"/>
+
+            <TextView
+                android:id="@+id/textViewEventDetailDateTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:drawableStart="@drawable/ic_home_24"
+                android:drawablePadding="8dp"
+                tools:text="November 5, 2023 from 02:00 PM to 06:00 PM" />
+
+
+            <TextView
+                android:id="@+id/textViewEventDetailDescriptionLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Description:"
+                android:textStyle="bold"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
+                android:layout_marginTop="16dp"/>
+
+            <TextView
+                android:id="@+id/textViewEventDetailDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:layout_marginTop="4dp"
+                tools:text="Join us for a fun-filled day with games, food stalls, live music, and much more. Fun for the whole family!" />
+
+            <TextView
+                android:id="@+id/textViewEventDetailLocationLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Location:"
+                android:textStyle="bold"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="4dp"/>
+
+            <!-- Mini Map View -->
+            <FrameLayout
+                android:id="@+id/map_container_event_detail"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/textViewEventDetailAddress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:layout_marginTop="4dp"
+                tools:text="Central Park, Downtown, Anytown, USA" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonEventDetailGetDirections"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Get Directions"
+                app:icon="@drawable/ic_home_24"/>
+
+            <TextView
+                android:id="@+id/textViewEventDetailCreatedByLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Organized By:"
+                android:textStyle="bold"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
+                android:layout_marginTop="16dp"/>
+
+            <TextView
+                android:id="@+id/textViewEventDetailCreatedBy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                tools:text="Local Community Group" />
+
+
+            <ProgressBar
+                android:id="@+id/progressBarEventDetail"
+                style="?android:attr/progressBarStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:visibility="gone"
+                tools:visibility="visible"/>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

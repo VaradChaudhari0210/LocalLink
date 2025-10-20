@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "206440204641",
+    "project_id": "locallink-4d8ed",
+    "storage_bucket": "locallink-4d8ed.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:206440204641:android:c9b60a2caf4420ed151d20",
+        "android_client_info": {
+          "package_name": "com.example.locallink"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBca-K27aqPni1EhuR0r1Il6HEK4zRbLk4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
